@@ -177,38 +177,3 @@ FROM products p
 JOIN categories c ON p.category_id = c.id;
 ```
 
-## 12. Push Code to GitHub
-From project root:
-
-```powershell
-git init
-git add .
-git commit -m "Initial FastAPI machine test"
-git branch -M main
-git remote add origin <YOUR_GITHUB_REPO_URL>
-git push -u origin main
-```
-
-If repo is already initialized, only run:
-
-```powershell
-git add .
-git commit -m "Update README with setup and database details"
-git push
-```
-
-## 13. Common Errors and Fix
-1. Access denied for MySQL user
-- Re-run MySQL user creation and GRANT commands in section 4.
-- Confirm password is exactly `Poonam@123`.
-
-2. 503 Database is unavailable
-- Check DATABASE_URL value.
-- Check MySQL service is running.
-
-3. Category or Product not found (404)
-- This is expected if requested id does not exist.
-- Create data first using POST endpoints.
-
-4. No module named app
-- Run commands from project root directory only.
